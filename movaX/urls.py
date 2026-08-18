@@ -25,5 +25,12 @@ urlpatterns = [
 # Serving media files (note: on Render's free plan the disk is not persistent,
 # so uploaded files disappear on restart/redeploy - fine for a demo, not for real data)
 from django.conf import settings
-from django.conf.urls.static import static
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+from django.views.static import serve
+
+urlpatterns += [
+    path(
+        'media/<path:path>',
+        serve,
+        {'document_root': settings.MEDIA_ROOT},
+    ),
+]
