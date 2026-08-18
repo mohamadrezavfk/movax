@@ -1,0 +1,60 @@
+{% extends "social/base.html" %}
+{% load static %}
+
+{% block title %}Edit profile / movaX{% endblock %}
+
+{% block topbar_left %}
+    <button class="topbar-back" data-go-back type="button" aria-label="Back">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+{% endblock %}
+{% block page_title %}Edit profile{% endblock %}
+{% block topbar_action %}
+    <button form="edit-profile-form" type="submit" class="btn btn-primary btn-sm">Save</button>
+{% endblock %}
+
+{% block content %}
+    <form id="edit-profile-form" method="post" enctype="multipart/form-data" style="padding: 20px 16px;">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="form-error">Please fix the errors below.</div>
+        {% endif %}
+
+        <div class="form-group">
+            <label class="form-label" for="{{ form.avatar.id_for_label }}">Profile photo</label>
+            <label class="file-drop" for="{{ form.avatar.id_for_label }}">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <div>Tap to upload a new photo</div>
+                {{ form.avatar }}
+            </label>
+            {% if form.avatar.errors %}<p class="form-hint" style="color:var(--danger);">{{ form.avatar.errors }}</p>{% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="{{ form.cover_image.id_for_label }}">Cover photo</label>
+            <label class="file-drop" for="{{ form.cover_image.id_for_label }}">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <div>Tap to upload a new cover</div>
+                {{ form.cover_image }}
+            </label>
+            {% if form.cover_image.errors %}<p class="form-hint" style="color:var(--danger);">{{ form.cover_image.errors }}</p>{% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="{{ form.bio.id_for_label }}">Bio</label>
+            {{ form.bio }}
+            {% if form.bio.errors %}<p class="form-hint" style="color:var(--danger);">{{ form.bio.errors }}</p>{% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="{{ form.birth_date.id_for_label }}">Birth date</label>
+            {{ form.birth_date }}
+            {% if form.birth_date.errors %}<p class="form-hint" style="color:var(--danger);">{{ form.birth_date.errors }}</p>{% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Save changes</button>
+        </div>
+    </form>
+{% endblock %}

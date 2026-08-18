@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in / movaX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'social/css/style.css' %}">
+</head>
+<body>
+<div class="app-shell" style="border:none;">
+    <div class="auth-shell">
+        <div class="auth-logo">m</div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Log in to your movaX account</p>
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="form-error">Your username and password didn't match. Please try again.</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+                <input class="form-control" type="text" name="{{ form.username.html_name }}"
+                       id="{{ form.username.id_for_label }}" autocomplete="username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+                <input class="form-control" type="password" name="{{ form.password.html_name }}"
+                       id="{{ form.password.id_for_label }}" autocomplete="current-password" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">Log in</button>
+            </div>
+        </form>
+
+        <p class="auth-footer">Don't have an account? <a href="{% url 'signUp'%}">'Sign up</a></p>
+    </div>
+</div>
+<script src="{% static 'social/js/app.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+{% extends "social/base.html" %}
+{% load static %}
+
+{% block title %}Search / movaX{% endblock %}
+{% block page_title %}Search{% endblock %}
+
+{% block topbar %}
+    <header class="topbar" style="height:auto; padding: 10px 16px;">
+        <form class="search-bar" style="width:100%;" method="get" action="{% url 'search' %}">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" name="q" value="{{ query }}" placeholder="Search movaX" autocomplete="off">
+        </form>
+    </header>
+{% endblock %}
+
+{% block content %}
+    {% if query %}
+        {% if users or posts or hashtags %}
+
+            {% if hashtags %}
+                <div class="profile-tabs" style="position:static;">
+                    <div class="profile-tab active" style="cursor:default;">Hashtags</div>
+                </div>
+                {% for tag in hashtags %}
+                    <a href="{% url 'hashtag_detail' tag.name %}" class="post-card" style="align-items:center;">
+                        <div class="avatar avatar-md avatar-placeholder" style="display:flex; background:var(--accent-soft); color:var(--accent);">
+                            <strong>#</strong>
+                        </div>
+                        <div class="post-body">
+                            <p class="post-name" style="margin:0;">#{{ tag.name }}</p>
+                            <p class="post-username">{{ tag.posts.count }} posts</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% endif %}
+
+            {% if users %}
+                <div class="profile-tabs" style="position:static;">
+                    <div class="profile-tab active" style="cursor:default;">People</div>
+                </div>
+                {% for u in users %}
+                    <a href="{% url 'profile_view' u.username %}" class="post-card" style="align-items:center;">
+                        {% if u.profile.avatar %}
+                            <img class="avatar avatar-md" src="{{ u.profile.avatar.url }}" alt="{{ u.username }}">
+                        {% else %}
+                            <div class="avatar avatar-md avatar-placeholder" style="display:flex;">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                        {% endif %}
+                        <div class="post-body">
+                            <p class="post-name" style="margin:0;">{{ u.profile.name|default:u.username }}</p>
+                            <p class="post-username">@{{ u.username }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% endif %}
+
+            {% if posts %}
+                <div class="profile-tabs" style="position:static;">
+                    <div class="profile-tab active" style="cursor:default;">Posts</div>
+                </div>
+                {% for post in posts %}
+                    <a href="{% url 'post_detail' post.id %}" class="post-card" style="align-items:center;">
+                        {% if post.user.profile.avatar %}
+                            <img class="avatar avatar-md" src="{{ post.user.profile.avatar.url }}" alt="{{ post.user.username }}">
+                        {% else %}
+                            <div class="avatar avatar-md avatar-placeholder" style="display:flex;">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                        {% endif %}
+                        <div class="post-body">
+                            <p class="post-name" style="margin:0;">{{ post.user.profile.name|default:post.user.username }}</p>
+                            <p class="post-content" style="margin:2px 0 0;">{{ post.content|truncatechars:80 }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% endif %}
+
+        {% else %}
+            <div class="empty-state">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <h3>No results for "{{ query }}"</h3>
+                <p>Try a different keyword, username or hashtag.</p>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <h3>Try searching for people, posts or hashtags</h3>
+            <p>Find what's happening on movaX right now.</p>
+        </div>
+    {% endif %}
+{% endblock %}

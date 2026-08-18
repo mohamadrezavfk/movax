@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: movax
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn movaX.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: movax-db
+          property: connectionString
+
+databases:
+  - name: movax-db
+    plan: free
